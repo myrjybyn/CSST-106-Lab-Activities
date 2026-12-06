@@ -29,6 +29,11 @@ button, input { font: inherit; }
 button, a, input, label { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid #b34c86; outline-offset: 4px; }
 [hidden] { display: none !important; }
+.repo-link-wrap { display: flex; justify-content: flex-end; margin: -18px 0 14px; }
+.repo-link { display: inline-block; border: 2px solid #402451; color: #fffaf3; background: #76519d; box-shadow: 3px 3px 0 #402451; font: 13px/1.7 var(--pixel-font); padding: 10px 15px; text-decoration: none; }
+.repo-link span { margin-left: 14px; }
+.repo-link:hover { background: #8c61b1; }
+.repo-link:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #402451; }
 .sidebar {
   position: fixed;
   inset: 32px auto 32px 24px;
@@ -238,12 +243,13 @@ nav a small { font-size: 6.5px; line-height: 2; overflow-wrap: normal; }
 .section-heading h2 { font-size: 13px; line-height: 1.8; }
 .upload-label strong { font-size: 13px; line-height: 1.8; }
 legend { font-size: 11px; line-height: 1.8; }
-button { font-size: 10px; line-height: 1.8; }
+button, .repo-link { font-size: 10px; line-height: 1.8; }
 .property strong { font-size: 12px; line-height: 1.8; }
 .output-card h3 { font-size: 12px; line-height: 1.8; }
 .form-footer { flex-wrap: wrap; }
 #message { flex: 1 1 240px; }
 @media (max-width: 700px) {
+  .repo-link-wrap { margin: -18px 0 12px; }
   nav a { font-size: 8px; }
   .brand { font-size: 9px; }
   .section-heading h2, .upload-label strong { font-size: 11px; }
