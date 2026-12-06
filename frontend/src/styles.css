@@ -18,7 +18,8 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
   padding: 32px 28px 45px 320px;
   background: #35265e url('/assets/pixel-night.svg') center top / cover fixed no-repeat;
   color: var(--ink);
@@ -29,9 +30,8 @@ button, input { font: inherit; }
 button, a, input, label { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid #b34c86; outline-offset: 4px; }
 [hidden] { display: none !important; }
-.repo-link-wrap { display: flex; justify-content: flex-end; margin: -18px 0 14px; }
-.repo-link { display: inline-block; border: 2px solid #402451; color: #fffaf3; background: #76519d; box-shadow: 3px 3px 0 #402451; font: 13px/1.7 var(--pixel-font); padding: 10px 15px; text-decoration: none; }
-.repo-link span { margin-left: 14px; }
+.repo-link { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; border: 2px solid #241538; color: #fffaf3; background: #76519d; box-shadow: 3px 3px 0 #21163d; font: 13px/1.7 var(--pixel-font); padding: 10px 8px; text-decoration: none; }
+.github-icon { width: 18px; height: 18px; flex: 0 0 auto; }
 .repo-link:hover { background: #8c61b1; }
 .repo-link:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #402451; }
 .sidebar {
@@ -92,15 +92,20 @@ nav a[data-view=reports] { align-content: center; }
 nav a[aria-current=page] { background: #fffaf3; box-shadow: 3px 3px 0 #edb9df; }
 nav a:hover { background: #f9e5f1; transform: translateY(-2px); }
 main {
+  height: calc(100vh - 77px);
   width: 100%;
   min-width: 0;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   border-radius: 18px;
   border: 3px solid #34204f;
   background: var(--paper);
   box-shadow: 7px 7px 0 #21163d, inset 0 0 0 3px #fff;
 }
 header {
+  flex: 0 0 auto;
   border-radius: 14px 14px 0 0;
   min-height: 45px;
   padding: 8px 13px;
@@ -113,6 +118,17 @@ header {
   color: #fff6ef;
   font: 11.4px/1.8 var(--pixel-font);
 }
+#lab-view, #lab-02-view, #lab-03-view, #lab-04-view, #lab-05-view, #lab-06-view, #lab-07-view, #reports-view {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: auto;
+  scrollbar-color: #76519d #eadcf0;
+}
+::-webkit-scrollbar { width: 18px; height: 18px; }
+::-webkit-scrollbar-track { background: #eadcf0; border-left: 2px solid #402451; }
+::-webkit-scrollbar-thumb { background: #76519d; border: 3px solid #eadcf0; box-shadow: inset 0 0 0 2px #402451; }
+::-webkit-scrollbar-thumb:hover { background: #8c61b1; }
 .slash { margin: 0 8px; color: #e7c0e5; }
 .window-controls { display: flex; gap: 5px; flex-shrink: 0; }
 .window-controls i { display: grid; place-items: center; width: 23px; height: 23px; background: #f0dced; border: 2px solid #352053; box-shadow: inset 2px 2px white; color: #493168; font: 11.4px/1.7 var(--pixel-font); }
@@ -198,7 +214,10 @@ form { border-radius: 14px; overflow: hidden; }
 @media (min-width: 1600px) { body { padding-top: 40px; } }
 @media (max-width: 1100px) { .control-grid { grid-template-columns: 1fr; gap: 20px; } fieldset p { min-height: 0; } #lab-view, #lab-02-view, #lab-03-view, #lab-04-view, #lab-05-view, #lab-06-view, #lab-07-view, #reports-view { padding-right: 22px; padding-left: 22px; } .section-heading>.muted { display: none; } .properties { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 700px) {
-  body { padding: 22px 12px 30px; background-size: auto 100vh; }
+  body { height: auto; min-height: 100vh; overflow: auto; padding: 22px 12px 30px; background-size: auto 100vh; }
+  .repo-link { max-width: 230px; margin: 0 0 16px; }
+  main { height: auto; min-height: 0; overflow: visible; }
+  #lab-view, #lab-02-view, #lab-03-view, #lab-04-view, #lab-05-view, #lab-06-view, #lab-07-view, #reports-view { overflow: visible; }
   .sidebar { position: static; width: auto; padding: 18px; margin-bottom: 20px; overflow: visible; }
   .brand { align-items: center; }
   .sidebar-note { flex-direction: row; margin-top: 0; padding-top: 0; }
@@ -249,7 +268,6 @@ button, .repo-link { font-size: 10px; line-height: 1.8; }
 .form-footer { flex-wrap: wrap; }
 #message { flex: 1 1 240px; }
 @media (max-width: 700px) {
-  .repo-link-wrap { margin: -18px 0 12px; }
   nav a { font-size: 8px; }
   .brand { font-size: 9px; }
   .section-heading h2, .upload-label strong { font-size: 11px; }
