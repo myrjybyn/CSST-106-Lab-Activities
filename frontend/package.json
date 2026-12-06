@@ -1,0 +1,10 @@
+{
+  "name": "csst106-cv-lab-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static Web Apps build wrapper for CSST106 Computer Vision Laboratory frontend",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}
+

@@ -5,7 +5,7 @@
 
   async function capability() {
     try {
-      const response = await fetch('/api/labs/6/capabilities');
+      const response = await fetch(apiUrl('/api/labs/6/capabilities'));
       const data = await response.json();
       $('yolo-capability').textContent = data.available
         ? `Ultralytics ${data.version} is ready. ${data.message}`
@@ -83,7 +83,7 @@
     $('yolo-camera-capture').disabled = true;
     setStatus('yolo-message', 'Running object detection...');
     try {
-      const response = await fetch('/api/labs/6/detect', {method: 'POST', body});
+      const response = await fetch(apiUrl('/api/labs/6/detect'), {method: 'POST', body});
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Detection failed.');
       $('yolo-annotated').src = result.annotated;
@@ -122,7 +122,7 @@
     body.append('epochs', $('yolo-epochs').value);
     body.append('image_size', $('yolo-image-size').value);
     try {
-      const response = await fetch('/api/labs/6/train', {method: 'POST', body});
+      const response = await fetch(apiUrl('/api/labs/6/train'), {method: 'POST', body});
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Training failed.');
       trainedId = result.model_id;
@@ -130,7 +130,7 @@
       option.value = trainedId;
       $('yolo-model').append(option);
       $('yolo-model').value = trainedId;
-      $('yolo-checkpoint').href = result.checkpoint_url;
+      $('yolo-checkpoint').href = apiUrl(result.checkpoint_url);
       $('yolo-training-summary').textContent = `${result.message} Epochs: ${result.epochs}; image size: ${result.image_size}; classes: ${Object.values(result.classes).join(', ')}; image entries: ${JSON.stringify(result.images)}.`;
       showMetrics(result.metrics);
       $('yolo-training-results').hidden = false;
@@ -145,7 +145,7 @@
     $('yolo-evaluate').disabled = true;
     setStatus('yolo-train-message', 'Evaluating the trained model on the validation split...');
     try {
-      const response = await fetch('/api/labs/6/evaluate', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({model_id: trainedId})});
+      const response = await fetch(apiUrl('/api/labs/6/evaluate'), {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({model_id: trainedId})});
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Evaluation failed.');
       showMetrics(result.metrics);

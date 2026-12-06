@@ -7,7 +7,7 @@ let busy = false;
 // Keep lab discovery separate so additional modules can extend the application.
 async function loadLabs() {
   try {
-    const response = await fetch('/api/labs');
+    const response = await fetch(apiUrl('/api/labs'));
     if (!response.ok) throw new Error('Could not load the laboratory navigation. Reload this page.');
     const data = await response.json();
     for (const lab of data.labs) {
@@ -77,7 +77,7 @@ $('lab-form').addEventListener('submit', async (event) => {
   $('run').disabled = true;
   message('Processing your image…');
   try {
-    const response = await fetch('/api/labs/1/process', {method: 'POST', body});
+    const response = await fetch(apiUrl('/api/labs/1/process'), {method: 'POST', body});
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'Image processing failed.');
     if (current !== generation) return;
@@ -156,19 +156,21 @@ function reportCard(report) {
   const label = report.lab_number === null ? 'General report' : `LAB ${String(report.lab_number).padStart(2, '0')}`;
   card.append(element('small', label), element('h3', report.filename));
   const actions = element('div', '', 'report-actions');
+  const reportUrl = apiUrl(report.url);
+  const downloadUrl = `${reportUrl}${reportUrl.includes('?') ? '&' : '?'}download=1`;
   const preview = element('button', 'View PDF', 'secondary');
   preview.type = 'button';
   preview.addEventListener('click', () => {
     location.hash = 'reports';
     selectView();
-    $('pdf-frame').src = report.url;
+    $('pdf-frame').src = reportUrl;
     $('pdf-title').textContent = `${label} / ${report.filename}`;
-    $('pdf-open').href = report.url;
+    $('pdf-open').href = reportUrl;
     $('pdf-viewer').hidden = false;
     $('pdf-viewer').scrollIntoView({behavior: 'smooth', block: 'start'});
   });
   const download = element('a', 'Download PDF', 'text-link');
-  download.href = report.url;
+  download.href = downloadUrl;
   download.download = report.filename;
   actions.append(preview, download);
   card.append(actions);
@@ -179,7 +181,7 @@ async function loadReports() {
   $('refresh-reports').disabled = true;
   $('reports-status').textContent = 'Loading reports...';
   try {
-    const response = await fetch('/api/reports', {cache: 'no-store'});
+    const response = await fetch(apiUrl('/api/reports'), {cache: 'no-store'});
     if (!response.ok) throw new Error('Could not load reports. Try refreshing.');
     const data = await response.json();
     $('report-list').replaceChildren();

@@ -10,7 +10,7 @@
     $('pca-run').disabled = true;
     status('Fetching the LFW face dataset and fitting the PCA model. First run may take a few minutes...');
     try {
-      const response = await fetch('/api/labs/5/run', {method: 'POST'});
+      const response = await fetch(apiUrl('/api/labs/5/run'), {method: 'POST'});
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'The PCA experiment could not complete.');
       render(result);

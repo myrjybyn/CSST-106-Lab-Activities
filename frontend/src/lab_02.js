@@ -48,7 +48,7 @@
     $('edge-run').disabled = true;
     status('Detecting edges...');
     try {
-      const response = await fetch('/api/labs/2/process', {method: 'POST', body});
+      const response = await fetch(apiUrl('/api/labs/2/process'), {method: 'POST', body});
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Edge detection failed.');
       if (current !== revision) return;

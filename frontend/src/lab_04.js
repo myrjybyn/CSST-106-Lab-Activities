@@ -8,7 +8,7 @@
   }
   async function availability() {
     try {
-      const response = await fetch('/api/labs/4/capabilities');
+      const response = await fetch(apiUrl('/api/labs/4/capabilities'));
       if (!response.ok) throw new Error('Could not check detectors. Try reloading the page.');
       const data = await response.json();
       $('feature-capabilities').replaceChildren();
@@ -66,7 +66,7 @@
     $('feature-run').disabled = true;
     status('Detecting features and matching descriptors...');
     try {
-      const response = await fetch('/api/labs/4/process', {method: 'POST', body});
+      const response = await fetch(apiUrl('/api/labs/4/process'), {method: 'POST', body});
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Feature processing failed.');
       if (current !== revision) return;

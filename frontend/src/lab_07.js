@@ -84,7 +84,7 @@ seg('segmentation-form').addEventListener('submit', async (event) => {
   seg('seg-message').textContent = 'Processing segmentation methods…';
   seg('seg-message').classList.remove('error');
   try {
-    const response = await fetch('/api/labs/7/process', {method: 'POST', body});
+    const response = await fetch(apiUrl('/api/labs/7/process'), {method: 'POST', body});
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'Segmentation failed.');
     seg('seg-summary').textContent = `${data.properties.width} × ${data.properties.height} · Otsu threshold ${data.properties.otsu_threshold} · ${data.properties.contours} contours · ${data.properties.watershed_regions} watershed region(s)`;
@@ -130,7 +130,7 @@ seg('seg-semantic-run').addEventListener('click', async () => {
   seg('seg-semantic-status').textContent = 'Running DeepLabV3. First use may download pretrained model weights.';
   try {
     const body = new FormData(); body.append('image', seg('seg-image').files[0]);
-    const response = await fetch('/api/labs/7/semantic', {method: 'POST', body});
+    const response = await fetch(apiUrl('/api/labs/7/semantic'), {method: 'POST', body});
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'Semantic segmentation failed.');
     seg('seg-semantic-classes').textContent = `Predicted classes and pixel counts: ${data.classes.map(item => `${item.name}: ${item.pixels.toLocaleString()}`).join(' · ')}`;
@@ -143,6 +143,6 @@ seg('seg-semantic-run').addEventListener('click', async () => {
   finally { button.disabled = !segReady; }
 });
 
-fetch('/api/labs/7/semantic-capabilities').then(response => response.json()).then(data => {
+fetch(apiUrl('/api/labs/7/semantic-capabilities')).then(response => response.json()).then(data => {
   seg('seg-semantic-status').textContent = data.message;
 }).catch(() => { seg('seg-semantic-status').textContent = 'Could not check semantic segmentation dependencies.'; });

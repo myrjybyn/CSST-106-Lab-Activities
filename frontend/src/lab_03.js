@@ -46,7 +46,7 @@
     $('hist-run').disabled = true;
     status('Processing images and plotting histograms...');
     try {
-      const response = await fetch('/api/labs/3/process', {method: 'POST', body});
+      const response = await fetch(apiUrl('/api/labs/3/process'), {method: 'POST', body});
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Histogram processing failed.');
       if (current !== revision) return;

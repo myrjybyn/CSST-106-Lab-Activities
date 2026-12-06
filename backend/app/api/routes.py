@@ -43,7 +43,14 @@ def reports():
 def report_pdf(filename):
     for relative, path in report_files():
         if relative == filename:
-            return send_file(path, mimetype="application/pdf", conditional=True)
+            as_attachment = request.args.get("download") == "1"
+            return send_file(
+                path,
+                mimetype="application/pdf",
+                conditional=True,
+                as_attachment=as_attachment,
+                download_name=path.name if as_attachment else None,
+            )
     abort(404)
 
 
